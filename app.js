@@ -1672,7 +1672,7 @@ function deriveFlashbackLeaderboardFromApproved(subsRows, profilesRows, stagesRo
   const survivorsBySubId = new Map();
   for (const items of byGroup.values()) {
     for (const a of items) {
-      if (a.chars) {
+      if (a.chars && a.row.group_code !== 'max') {
         const dominated = items.some((b) =>
           b.chars && b.chars.length < a.chars.length && b.chars.every((ch) => a.charSet.has(ch))
         );
